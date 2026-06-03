@@ -1,0 +1,67 @@
+﻿@model IEnumerable<MVCPrimeraPracticaAWS.Models.Zapatilla>
+
+@{
+    ViewData["Title"] = "Catálogo de Zapatillas";
+    string bucketUrl = "https://bucket-primerapraticaaws-dch.s3.us-east-2.amazonaws.com/";
+}
+
+<div class="container mt-5">
+    <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+        <h2 class="fw-light mb-0">Catálogo de Zapatillas</h2>
+        <a asp-action="Create" class="btn btn-dark rounded-pill px-4">
+            + Añadir Modelo
+        </a>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+        @if (Model != null && Model.Any())
+        {
+            @foreach (var item in Model)
+            {
+                <div class="col">
+                    <div class="card h-100 shadow-sm border-0 transition-hover">
+                        @if (!string.IsNullOrEmpty(item.Imagen))
+                        {
+                            <img src="@(bucketUrl + item.Imagen)" class="card-img-top" alt="@item.Nombre" style="height: 200px; object-fit: cover;">
+                        }
+                        else
+                        {
+                            <div class="bg-light d-flex flex-column justify-content-center align-items-center text-muted card-img-top" style="height: 200px;">
+                                <span class="fs-1">👟</span>
+                                <small class="mt-2">Sin imagen</small>
+                            </div>
+                        }
+                        
+                        <div class="card-body">
+                            <h5 class="card-title fw-normal">@item.Nombre</h5>
+                            <p class="card-text text-secondary small">
+                                @item.Descripcion
+                            </p>
+                        </div>
+                        
+                        <div class="card-footer bg-transparent border-0 text-end pb-3">
+                            <span class="badge bg-light text-dark border">ID: @item.IdProducto</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12 py-5 text-center text-muted">
+                <h4 class="fw-light">Aún no hay zapatillas en el catálogo.</h4>
+                <p>Anímate a añadir el primer producto.</p>
+            </div>
+        }
+    </div>
+</div>
+
+<style>
+    .transition-hover {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+    .transition-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    }
+</style>
